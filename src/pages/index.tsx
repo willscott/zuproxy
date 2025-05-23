@@ -63,7 +63,24 @@ const Home: NextPage = () => {
         <div className='h-40 items-center justify-between rounded-md border border-input bg-background px-3 py-2 ring-offset-background'>
           <h2 className={styles.subtitle}>Provision by zuPass</h2>
             {isVerified ? (<div>{isVerified}
-              <button className="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">Provision</button>
+              <button className="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed" onClick={
+                () => {
+                fetch('/api/zuproxy?method=zupass&src=' + srcip + '&name=' + isVerified, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({}),
+              }).then((res) => {
+                if (res.status === 200) {
+                  console.log('Provisioned');
+                } else {
+                  console.log('Error provisioning');
+                }
+              });
+            return false;
+          }}>
+            Provision</button>
             </div>) : (<button className="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={()=>{
               setNeedAuth(true);
