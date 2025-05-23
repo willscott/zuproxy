@@ -33,6 +33,11 @@
   text-decoration: none;
 }
 
+.subtitle {
+  text-align: center;
+  font-weight: bold;
+}
+
 .title a:hover,
 .title a:focus,
 .title a:active {

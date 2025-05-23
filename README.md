@@ -1,29 +1,12 @@
-This is a [RainbowKit](https://rainbowkit.com) + [wagmi](https://wagmi.sh) + [Next.js](https://nextjs.org/) project bootstrapped with [`create-rainbowkit`](/packages/create-rainbowkit).
+# Zuproxy
 
-## Getting Started
+Zuproxy provides an interface for policy routing by users of a lan / overlay network.
 
-First, run the development server:
 
-```bash
-npm run dev
-```
+The service acts as a default 'exit' bridge equivalent to mulvad exits, but allows blinded/anonymous "premium" services, to allow residents to set their network either as part of a group they belong to, or to a personal network exit.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Components
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about this stack, take a look at the following resources:
-
-- [RainbowKit Documentation](https://rainbowkit.com) - Learn how to customize your wallet connection flow.
-- [wagmi Documentation](https://wagmi.sh) - Learn how to interact with Ethereum.
-- [Next.js Documentation](https://nextjs.org/docs) - Learn how to build a Next.js application.
-
-You can check out [the RainbowKit GitHub repository](https://github.com/rainbow-me/rainbowkit) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out the [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+* This is a nextJS app that integrates zupass and wagmi for validation of both semi-anonymous and chain-based identities.
+* policyrouter - https://github.com/willscott/policyrouter - translates authorized zuproxy requests into provisioning of additional IPs addresses and how traffic is routed to the internet
+* pdns - https://github.com/willscott/pdns - adds DNS records to IP addresses managed by policyrouter 
